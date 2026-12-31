@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Six domains need a few common rules. See who should decide them, why software should check them, and run a bench that compares a central team with domains on days, money and broken rules.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Rules set together, checked by machine - learn data mesh operating model with phoebe">
+<meta property="og:description" content="Session 4 of 6. A seeded bench sends the same requests to a central team and to domains. Split with no platform, and watch the queue, the bill and the breaches.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/courses/04-rules-checked-by-machine.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rules set together, checked by machine - learn data mesh operating model with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. A seeded bench sends the same requests to a central team and to domains. Split with no platform, and watch the queue, the bill and the breaches.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · Rules set together, checked by machine - learn data mesh operating model with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-data-mesh-operating-model-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Data Mesh with Phoebe · Session 4 of 6</div>
+    <h1>Rules set together, <span class="accent">checked by machine</span></h1>
+    <p class="sub">Every domain now has its own data, and its own idea of what a customer is. Tonight the domains agree on eight rules, a machine checks five of them, and then the whole idea goes on a bench.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Applied</span>
+      <span class="chip audience">Leaders and data leads</span>
+      <span class="chip audience">A little Python helps</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Rules without a queue</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: run the bench</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Varnholt now has six domains and a platform on paper. The legal department wants to review every data set before anyone uses it. The head of drives says he left one queue and will not join another. Both have a point. Varnholt is constructed. Every time, wage and error rate tonight is an assumption, and you can change almost all of them.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You can sort rules into those a machine can check and those that need a person, and you can say under which numbers a central team is faster and under which ones the domains are.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers who decides, who checks</span>
+      <h2>Decide together, check without a meeting</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The fourth principle has a long name: federated computational governance. <strong>Federated</strong> means that the domains decide together. <strong>Computational</strong> means that software does the checking.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rule is decided once by one person from each domain, written once as a check by the platform team, and run in all six domains every time data is published. Data that breaks a rule is stopped with the reason.">
+        <defs>
+          <filter id="s4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24141B" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4aH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s4aL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s4aS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s4aN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+          .s4aX { font: 800 12px Inter, sans-serif; fill: #991B1B; }
+        </style>
+        <g filter="url(#s4aSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="58" width="150" height="74" rx="7" transform="rotate(-0.4 115 95)" fill="#B5EC8D" stroke="#2E6308"/>
+          <path d="M196 95 L240 95" marker-end="url(#s4aAr)"/>
+          <rect x="248" y="58" width="150" height="74" rx="7" transform="rotate(0.3 323 95)" fill="#FFFFFF"/>
+          <path d="M404 95 C440 95 440 53 470 53"/>
+          <rect x="474" y="42" width="96" height="22" rx="4" fill="#DEC4CF"/>
+          <path d="M576 53 L620 53" marker-end="url(#s4aAr)"/>
+          <path d="M404 95 C440 95 440 83 470 83"/>
+          <rect x="474" y="72" width="96" height="22" rx="4" fill="#DEC4CF"/>
+          <path d="M576 83 L620 83" marker-end="url(#s4aAr)"/>
+          <path d="M404 95 C440 95 440 113 470 113"/>
+          <rect x="474" y="102" width="96" height="22" rx="4" fill="#DEC4CF"/>
+          <path d="M576 113 L620 113" marker-end="url(#s4aAr)"/>
+          <path d="M404 95 C440 95 440 143 470 143"/>
+          <rect x="474" y="132" width="96" height="22" rx="4" fill="#DEC4CF"/>
+          <path d="M576 143 L620 143" marker-end="url(#s4aAr)"/>
+          <path d="M404 95 C440 95 440 173 470 173"/>
+          <rect x="474" y="162" width="96" height="22" rx="4" fill="#DEC4CF"/>
+          <path d="M576 173 L620 173" marker-end="url(#s4aAr)"/>
+          <path d="M404 95 C440 95 440 203 470 203"/>
+          <rect x="474" y="192" width="96" height="22" rx="4" fill="#DEC4CF"/>
+          <path d="M576 203 L620 203" marker-end="url(#s4aAr)"/>
+          <rect x="628" y="42" width="14" height="172" rx="3" fill="#B5EC8D" stroke="#2E6308"/>
+          <path d="M650 90 L690 90" marker-end="url(#s4aAr)"/>
+          <rect x="698" y="62" width="142" height="56" rx="7" fill="#FFFFFF"/>
+          <path d="M650 172 L690 172" stroke="#991B1B" marker-end="url(#s4aAr)"/>
+          <rect x="698" y="144" width="142" height="56" rx="7" fill="#FEF2F2" stroke="#991B1B"/>
+        </g>
+        <text class="s4aH" x="40" y="30">ONE RULE, DECIDED ONCE, CHECKED EVERY TIME</text>
+        <text class="s4aH" x="115" y="86" text-anchor="middle">Decided together</text>
+        <text class="s4aS" x="115" y="104" text-anchor="middle">one person from</text>
+        <text class="s4aS" x="115" y="119" text-anchor="middle">each domain</text>
+        <text class="s4aH" x="323" y="86" text-anchor="middle">Written as a check</text>
+        <text class="s4aS" x="323" y="104" text-anchor="middle">the platform team</text>
+        <text class="s4aS" x="323" y="119" text-anchor="middle">builds it once</text>
+        <text class="s4aL" x="522" y="57.5" text-anchor="middle">Pumps</text>
+        <text class="s4aL" x="522" y="87.5" text-anchor="middle">Valves</text>
+        <text class="s4aL" x="522" y="117.5" text-anchor="middle">Drives</text>
+        <text class="s4aL" x="522" y="147.5" text-anchor="middle">Supply</text>
+        <text class="s4aL" x="522" y="177.5" text-anchor="middle">Service</text>
+        <text class="s4aL" x="522" y="207.5" text-anchor="middle">Finance</text>
+        <text class="s4aH" x="769" y="87" text-anchor="middle">Published</text>
+        <text class="s4aS" x="769" y="104" text-anchor="middle">five rules are true</text>
+        <text class="s4aX" x="769" y="169" text-anchor="middle">Stopped</text>
+        <text class="s4aS" x="769" y="186" text-anchor="middle">with the reason</text>
+        <text class="s4aN" x="40" y="250">The check sits where data goes out, so nobody has to remember it. Three of Varnholt's eight rules still need a person.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - six domains, one gate, no meeting</figcaption>
+    </figure>
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Which rules belong to everybody?<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Dehghani draws the line with a music company. How to describe the people who listen to podcasts is a question for the podcast domain. How to recognise one listener across the company is a question for everyone. <a href="https://martinfowler.com/articles/data-mesh-principles.html">Dehghani, 2020&nbsp;↗</a> (most sections read).</p>
+        <p>So ask one question about each rule: does another domain break if we do this our own way? If yes, decide it together. If no, leave it alone.</p>
+        <p>At Varnholt eight rules pass that test. The customer number is one. The name of a table inside the drives division is not.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The eight rules at Varnholt<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <div class="tablescroll"><table class="clean"><tr><th>The rule</th><th>Who can check it</th></tr><tr><td>It has a named owner</td><td>Machine</td></tr><tr><td>Every column has a description</td><td>Machine</td></tr><tr><td>It uses the group customer number</td><td>Machine</td></tr><tr><td>It says if it holds personal data</td><td>Machine</td></tr><tr><td>It is as fresh as promised</td><td>Machine</td></tr><tr><td>The description is true</td><td>Person</td></tr><tr><td>The number still means what it meant last year</td><td>Person</td></tr><tr><td>This use of the data is allowed</td><td>Person</td></tr></table></div>
+        <p>A machine can see that a description exists. It cannot see that it is wrong. That is why the list ends with three rules for a person.</p>
+        <p>What two teams promise each other about one data set is a data contract. <a href="https://phoebefu6.github.io/learn-data-contracts-with-phoebe/">Data Contracts&nbsp;↗</a> teaches how to write one. How a council works is in <a href="https://phoebefu6.github.io/learn-data-governance-with-phoebe/courses/07-operating-model.html">Data Governance, session 7&nbsp;↗</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers reviewer or check</span>
+      <h2>A careful reviewer becomes the new queue</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Legal wants one person to read everything before it goes out. We gave that person 0.4 days for each answer and let them find nine of ten mistakes. Then we counted.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 246" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Breaches a year and extra days. Nobody checks: 210 and 0. A person reviews all eight rules: 21 and 10.8 days. Checks for five and nobody for three: 79 and 0. Checks for five and a person for three: 8 and 0.2 days.">
+        <defs>
+          <filter id="s4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s4bH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s4bL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s4bN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+        </style>
+        <g filter="url(#s4bSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="290" y="44" width="241.5" height="26" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="290" y="86" width="24.15" height="26" rx="3" fill="#DEC4CF"/>
+          <rect x="610" y="86" width="162" height="26" rx="3" fill="#DEC4CF"/>
+          <rect x="290" y="128" width="90.85" height="26" rx="3" fill="#DEC4CF"/>
+          <rect x="290" y="170" width="9.2" height="26" rx="3" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="610" y="170" width="3" height="26" rx="3" fill="#B5EC8D" stroke="#2E6308"/>
+        </g>
+        <text class="s4bH" x="40" y="28">HOW THE RULE IS KEPT</text>
+        <text class="s4bH" x="290" y="28">BREACHES A YEAR</text>
+        <text class="s4bH" x="610" y="28">EXTRA DAYS FOR EACH ANSWER</text>
+        <text class="s4bL" x="40" y="61">Written down, nobody checks</text>
+        <text class="s4bH" x="541.5" y="61">210</text>
+        <text class="s4bH" x="620" y="61">0</text>
+        <text class="s4bL" x="40" y="103">A person reviews all eight</text>
+        <text class="s4bH" x="324.15" y="103">21</text>
+        <text class="s4bH" x="782" y="103">10.8</text>
+        <text class="s4bL" x="40" y="145">Checks for five, nobody for three</text>
+        <text class="s4bH" x="390.85" y="145">79</text>
+        <text class="s4bH" x="620" y="145">0</text>
+        <text class="s4bL" x="40" y="187">Checks for five, a person for three</text>
+        <text class="s4bH" x="309.2" y="187">8</text>
+        <text class="s4bH" x="623" y="187">0.2</text>
+        <text class="s4bN" x="40" y="236">Six domains with a working platform, 12 requests a week. At 14 a week, the person who reviews all eight never catches up.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a reviewer is thorough, and becomes the queue</figcaption>
+    </figure>
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the reviewer costs<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The reviewer is good at the job. Breaches fall from 210 a year to 21. But at 12 requests a week, the reviewer is 96% busy, and every answer waits 10.8 days longer. At 14 a week the reviewer never catches up.</p>
+        <p>Five automatic checks add no waiting and leave 79 breaches. Give the reviewer only the three rules that need a person, and you get 8 breaches and 0.2 extra days.</p>
+        <p>The point is not to remove people. It is to use them where a machine cannot help.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Is a machine check really free?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>On the bench, yes, and that is generous. In real life somebody writes the check, fixes it when it stops good data, and explains it to an angry domain. We put that work into the platform team of four and do not count it separately.</p>
+        <p>We also let a check find every mistake it was written for. A real check can be wrong in both directions.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers when each side is ahead</span>
+      <h2>The domains are ahead less often than you may expect</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">We tried 240 constructed groups: five sizes, four numbers of domains, four levels of demand, three shares of requests that cross a border.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 294" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="240 constructed groups with a working platform. Domains answer sooner in 43, the central team in 146, neither keeps up in 51. For 6 people: 0, 15, 33. For 12: 3, 27, 18. For 24: 17, 31, 0. For 48: 14, 34, 0. For 96: 9, 39, 0.">
+        <defs>
+          <filter id="s4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#76475B" stroke-width="1" opacity=".5"/></pattern>
+        </defs>
+        <style>
+          .s4cH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s4cL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s4cS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s4cN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+        </style>
+        <g filter="url(#s4cSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="150" y="44" width="215" height="26" rx="2" fill="#DEC4CF"/>
+          <rect x="365" y="44" width="473" height="26" rx="2" fill="url(#s4cHc)"/>
+          <rect x="583.5" y="49" width="36" height="16" rx="3" fill="#FFFFFF" stroke="#FFFFFF"/>
+          <rect x="150" y="80" width="43" height="26" rx="2" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="193" y="80" width="387" height="26" rx="2" fill="#DEC4CF"/>
+          <rect x="580" y="80" width="258" height="26" rx="2" fill="url(#s4cHc)"/>
+          <rect x="691" y="85" width="36" height="16" rx="3" fill="#FFFFFF" stroke="#FFFFFF"/>
+          <rect x="150" y="116" width="243.667" height="26" rx="2" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="393.667" y="116" width="444.333" height="26" rx="2" fill="#DEC4CF"/>
+          <rect x="150" y="152" width="200.667" height="26" rx="2" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="350.667" y="152" width="487.333" height="26" rx="2" fill="#DEC4CF"/>
+          <rect x="150" y="188" width="129" height="26" rx="2" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="279" y="188" width="559" height="26" rx="2" fill="#DEC4CF"/>
+          <rect x="150" y="236" width="16" height="16" rx="3" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="330" y="236" width="16" height="16" rx="3" fill="#DEC4CF"/>
+          <rect x="520" y="236" width="16" height="16" rx="2" fill="url(#s4cHc)"/>
+        </g>
+        <text class="s4cH" x="40" y="28">WHO ANSWERS SOONER, BY NUMBER OF DATA PEOPLE</text>
+        <text class="s4cS" x="838" y="28" text-anchor="end">48 constructed groups in each row</text>
+        <text class="s4cL" x="40" y="62">6 people</text>
+        <text class="s4cL" x="257.5" y="62" text-anchor="middle">15</text>
+        <text class="s4cL" x="601.5" y="62" text-anchor="middle">33</text>
+        <text class="s4cL" x="40" y="98">12 people</text>
+        <text class="s4cL" x="171.5" y="98" text-anchor="middle">3</text>
+        <text class="s4cL" x="386.5" y="98" text-anchor="middle">27</text>
+        <text class="s4cL" x="709" y="98" text-anchor="middle">18</text>
+        <text class="s4cL" x="40" y="134">24 people</text>
+        <text class="s4cL" x="271.833" y="134" text-anchor="middle">17</text>
+        <text class="s4cL" x="615.833" y="134" text-anchor="middle">31</text>
+        <text class="s4cL" x="40" y="170">48 people</text>
+        <text class="s4cL" x="250.333" y="170" text-anchor="middle">14</text>
+        <text class="s4cL" x="594.333" y="170" text-anchor="middle">34</text>
+        <text class="s4cL" x="40" y="206">96 people</text>
+        <text class="s4cL" x="214.5" y="206" text-anchor="middle">9</text>
+        <text class="s4cL" x="558.5" y="206" text-anchor="middle">39</text>
+        <text class="s4cL" x="174" y="249">Domains sooner 43</text>
+        <text class="s4cL" x="354" y="249">Central sooner 146</text>
+        <text class="s4cL" x="544" y="249">Neither keeps up 51</text>
+        <text class="s4cN" x="40" y="284">All with a working platform. With a half-built one the domains are sooner in 0 of 240 cases, and with none in 3.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - on this grid, the central team is ahead more often</figcaption>
+    </figure>
+    <details class="card">
+      <summary><span class="mode live">Live</span>What decides it<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>With a working platform, the domains answer sooner in 43 of 240 cases. The central team is ahead in 146. In 51, nobody keeps up. With six data people, the domains are never ahead.</p>
+        <p>One reason is old and simple. One line for 20 people is better than six lines for three people each, because a free person can always take the next request. Domains have to win that back by not changing area.</p>
+        <p>With a half-built platform the domains are ahead in none of the 240. So most of the difference comes from the platform, not from the word mesh.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>How easily does the answer change?<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>For Varnholt today we halved and doubled six of our assumptions, one at a time: the work, the time lost by changing area, the pipeline work, the handover, the people who keep the central system running, and the platform team. That makes twelve tests.</p>
+        <p>The domains are ahead in seven. The central team is ahead in four: less time lost by changing area, less pipeline work, one person instead of two to keep the central system running, or a platform team of eight. In one test nobody keeps up.</p>
+        <p>So Varnholt's result is close. With five other starting numbers the domains were ahead each time, by 1.2 to 3.2 days. But a small change in what we assume turns it round. If yours is as close as this, do not reorganise a company for it.</p>
+      </div>
+    </details>
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>In 15 interviews with people on data mesh projects, common rules across domains came out as the main challenge. <a href="https://arxiv.org/abs/2302.01713">Bode and others, 2024&nbsp;↗</a> (authors' version, most of it read).</p>
+      <p>The German manufacturer Alpha writes rules as software and gives each product one number for the whole group. <a href="https://www.alexandria.unisg.ch/server/api/core/bitstreams/87edaae9-7dcd-4c9b-9574-188853d9f848/content">Kernstock and others, 2024&nbsp;↗</a> (read to page 13 of 16). The head of data at PAYBACK, a German loyalty programme, said that letting everybody build as they liked would have ended in chaos. They have a council for common rules. <a href="https://www.thoughtworks.com/en-us/insights/podcasts/pragmatism-in-practice/revolutionizing-data-how-payback-transformed-with-data-mesh">PAYBACK interview, Thoughtworks podcast&nbsp;↗</a> (most of the transcript read).</p>
+    </div>
+  </section>
+
+  <section class="section" id="bench">
+    <div class="section-kicker">
+      <span class="klabel">The bench</span>
+      <h2>Central team or domains, with your numbers</h2>
+      <span class="tag demo">★ used in the build-along</span>
+    </div>
+    <p class="lede">The same requests go to both sides. You see the days, the money and the broken rules. If you do not believe a number, open the list of assumptions and put in your own.</p>
+
+    <div id="dmo-bench"></div>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What the bench leaves out<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Every model is simpler than the world. These are the simplifications, and which side each one helps.</p>
+        <ul>
+<li><strong>Moving is free.</strong> No cost and no lost time for the change from one shape to the other. This helps the domains.</li>
+<li><strong>The platform team is always four people,</strong> for two domains or for ten. This helps a mesh with many domains.</li>
+<li><strong>Domains share the work evenly,</strong> and people are spread as evenly as whole persons allow. A free person in one domain never helps another. Real companies are less even, which hurts small domains more.</li>
+<li><strong>A request that crosses a border needs exactly one other domain,</strong> first one, then the other. Real ones can need three.</li>
+<li><strong>Domain people do the work itself no faster.</strong> They only save the time of changing area. If yours know the business much better, this is unfair to the domains.</li>
+<li><strong>Nobody is ill, on holiday or new.</strong> This hides how fragile a team of three is.</li>
+<li><strong>Requests come at random at a steady rate,</strong> first come, first served. No month-end, no urgent list. Most jobs are short and a few are very long.</li>
+<li><strong>Errors are independent.</strong> A domain misses a rule 5 times in 100, the central team 2 times. Both numbers are ours. A check always finds the mistake it was written for.</li>
+<li><strong>Some numbers are fixed in the code.</strong> A working platform takes away nine tenths of the pipeline work, a half-built one takes away half. There are eight rules, five of them for a machine. A year has 44 weeks of five days.</li>
+<li><strong>Tools cost a fixed amount a year,</strong> however many requests there are.</li>
+<li><strong>Value is not measured.</strong> A better answer counts the same as a poor one. Many people want a mesh for exactly that reason, and this bench cannot test it.</li>
+</ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Make each side win, then break it</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Use the bench above. Then write five rules as code and let them stop bad data.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="In the central case every request joins one line for 20 people, who need 3 more days if they change area. In the domain case 7 of 10 requests go to their own domain, and 3 of 10 wait first in another domain and then in their own.">
+        <defs>
+          <filter id="s4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s4dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24141B" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4dH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s4dL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s4dS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s4dN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+        </style>
+        <g filter="url(#s4dSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="52" width="92" height="40" rx="7" fill="#FFFFFF"/>
+          <path d="M138 72 L170 72" marker-end="url(#s4dAr)"/>
+          <rect x="178" y="52" width="150" height="40" rx="7" fill="#DEC4CF"/>
+          <path d="M334 72 L370 72" marker-end="url(#s4dAr)"/>
+          <rect x="378" y="46" width="250" height="52" rx="7" fill="#FFFFFF"/>
+          <path d="M634 72 L690 72" marker-end="url(#s4dAr)"/>
+          <rect x="698" y="52" width="142" height="40" rx="7" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="40" y="150" width="92" height="40" rx="7" fill="#FFFFFF"/>
+          <path d="M138 162 C156 156 160 146 176 142" marker-end="url(#s4dAr)"/>
+          <path d="M138 178 C156 190 160 196 176 200" marker-end="url(#s4dAr)"/>
+          <rect x="184" y="122" width="144" height="40" rx="7" fill="#DEC4CF"/>
+          <rect x="184" y="182" width="144" height="40" rx="7" fill="#FEF2F2" stroke="#991B1B"/>
+          <path d="M334 142 L690 160" marker-end="url(#s4dAr)"/>
+          <path d="M334 202 L372 202" marker-end="url(#s4dAr)"/>
+          <rect x="380" y="182" width="248" height="40" rx="7" fill="#DEC4CF"/>
+          <path d="M634 202 C660 200 670 184 690 176" marker-end="url(#s4dAr)"/>
+          <rect x="698" y="148" width="142" height="40" rx="7" fill="#B5EC8D" stroke="#2E6308"/>
+        </g>
+        <text class="s4dH" x="40" y="34">CENTRAL</text>
+        <text class="s4dL" x="86" y="77" text-anchor="middle">request</text>
+        <text class="s4dL" x="253" y="77" text-anchor="middle">one line for all</text>
+        <text class="s4dH" x="503" y="68" text-anchor="middle">20 people</text>
+        <text class="s4dS" x="503" y="86" text-anchor="middle">3 more days if they change area</text>
+        <text class="s4dL" x="769" y="77" text-anchor="middle">answer</text>
+        <text class="s4dH" x="40" y="128">DOMAINS</text>
+        <text class="s4dL" x="86" y="175" text-anchor="middle">request</text>
+        <text class="s4dL" x="256" y="147" text-anchor="middle">own domain</text>
+        <text class="s4dL" x="256" y="207" text-anchor="middle">other domain first</text>
+        <text class="s4dL" x="504" y="207" text-anchor="middle">then the own domain</text>
+        <text class="s4dL" x="769" y="173" text-anchor="middle">answer</text>
+        <text class="s4dS" x="400" y="136">7 of 10 requests</text>
+        <text class="s4dS" x="400" y="240">3 of 10 requests wait in two lines, one after the other</text>
+        <text class="s4dN" x="40" y="270">The same requests go through both sides. The bench measures how long each one takes.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one long line, or several short ones</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Start with Varnholt today.</strong> The domains answer in 10.2 days, the central team in 12.0. The domains cost $240,000 more a year, and they break more rules: 79 against 31. Which of the three numbers would your board ask about first?</p>
+      </div>
+      <div class="step">
+        <p><strong>Make it worse.</strong> Press the dashed button: split with no platform. The busiest team is 132% busy and the queue never ends. Six domains build the same pipelines. That costs $1,693,091 a year in work and tools paid twice. Breaches go from 31 to 193. That is fewer than the 210 in the picture above, but not because the rules are kept better: this team finishes only 11 answers a week instead of 12.</p>
+      </div>
+      <div class="step">
+        <p><strong>Two more requests a week.</strong> Now the central team never catches up. The domains still do, in 17.4 days. Next change the platform to half built, and see that neither side keeps up.</p>
+      </div>
+      <div class="step">
+        <p><strong>A small group.</strong> Eight data people, three domains. The central team answers in 12.8 days. The domains get teams of two, one and one, and never catch up. No setting of the platform can fix that.</p>
+      </div>
+      <div class="step">
+        <p><strong>Test the bench.</strong> Press <em>Check it against the formula</em>. Three simple cases, first the simulation, then the formula: 5.96 against 5.82 days, 3.76 against 3.61, 1.77 against 1.71. If they were far apart, you should not trust the rest.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write the rules as code.</strong> Three constructed data sets and five rules. Save it and run it.</p>
+        <div class="prompt-box good"><span class="label">★ Save as rules.py</span>import re
+from datetime import date
+
+TODAY = date(2027, 1, 11)
+DATA = [
+    dict(name="valves.orders", owner="Jonas", updated=date(2027, 1, 11), promise_days=1,
+         customer="VH-004711", personal_marked=True, columns={"customer": "Group customer number", "amount": "Euro, without tax"}),
+    dict(name="service.visits", owner="", updated=date(2027, 1, 4), promise_days=1,
+         customer="4711", personal_marked=True, columns={"customer": "Customer", "hours": ""}),
+    dict(name="pumps.tests", owner="Marta", updated=date(2027, 1, 10), promise_days=7,
+         customer="VH-004711", personal_marked=False, columns={"bench": "Test bench number", "bar": "Pressure"}),
+]
+
+RULES = {
+    "has a named owner": lambda d: bool(d["owner"]),
+    "describes every column": lambda d: all(d["columns"].values()),
+    "uses the group customer number": lambda d: re.fullmatch(r"VH-\d{6}", d["customer"]) is not None,
+    "says if it holds personal data": lambda d: d["personal_marked"],
+    "is as fresh as promised": lambda d: (TODAY - d["updated"]).days &lt;= d["promise_days"],
+}
+
+for d in DATA:
+    broken = [name for name, ok in RULES.items() if not ok(d)]
+    print(d["name"], "- may be published" if not broken else "- stopped:")
+    for name in broken:
+        print("    not true that it", name)</div>
+        <div class="prompt-box"><span class="label">What it prints</span>valves.orders - may be published
+service.visits - stopped:
+    not true that it has a named owner
+    not true that it describes every column
+    not true that it uses the group customer number
+    not true that it is as fresh as promised
+pumps.tests - stopped:
+    not true that it says if it holds personal data</div>
+      </div>
+      <div class="step">
+        <p><strong>Look at the last line.</strong> The pump tests are stopped because nobody said whether they hold personal data. The answer may well be no. The rule is that somebody has to say it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>List your rules for data.</strong> Mark each one: does another domain break if we do this our own way?</li>
+      <li><strong>Mark the ones a machine could check.</strong> Pick the easiest and ask how long it would take to build.</li>
+      <li><strong>Find your reviewer.</strong> How many days does a request wait for one person or one meeting?</li>
+      <li><strong>Put your own numbers on the bench.</strong> Write down which assumption changes the answer.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · One person reviews all eight rules at 14 requests a week. What happens on the bench?</p>
+      <button class="qopt" type="button">A · Breaches go to zero</button>
+      <button class="qopt" type="button">B · The reviewer never catches up</button>
+      <button class="qopt" type="button">C · Answers come sooner</button>
+      <button class="qopt" type="button">D · Nothing changes</button>
+      <p class="qwhy">At 12 a week the reviewer is already 96% busy. At 14 more work arrives than one person can read.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · Varnholt splits into six domains with no platform. What does the bench show?</p>
+      <button class="qopt" type="button">A · Answers in 10.2 days</button>
+      <button class="qopt" type="button">B · The same cost as before</button>
+      <button class="qopt" type="button">C · Fewer broken rules</button>
+      <button class="qopt" type="button">D · The queue never ends, and $1,693,091 a year is paid twice</button>
+      <p class="qwhy">Each domain builds its own pipelines. The busiest team is 132% busy, and breaches go from 31 to 193 a year.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · Which rule should all domains decide together?</p>
+      <button class="qopt" type="button">A · How to recognise the same customer everywhere</button>
+      <button class="qopt" type="button">B · The names of tables inside one domain</button>
+      <button class="qopt" type="button">C · Which tool a domain uses for its own drafts</button>
+      <button class="qopt" type="button">D · The order in which a domain works on its own requests</button>
+      <p class="qwhy">Other domains break if each one has its own customer number. The rest can stay local.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Federated computational governance; local and global rules</span><span class="note"><a href="https://martinfowler.com/articles/data-mesh-principles.html">Dehghani, 2020&nbsp;↗</a> (most sections read)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Common rules as the main challenge: 15 interviews</span><span class="note"><a href="https://arxiv.org/abs/2302.01713">Bode and others, 2024&nbsp;↗</a> (authors' version, most of it read)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Rules as software, one product number for the group</span><span class="note"><a href="https://www.alexandria.unisg.ch/server/api/core/bitstreams/87edaae9-7dcd-4c9b-9574-188853d9f848/content">Kernstock and others, 2024&nbsp;↗</a> (read to page 13 of 16)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">A council for common rules; freedom without rules as chaos</span><span class="note"><a href="https://www.thoughtworks.com/en-us/insights/podcasts/pragmatism-in-practice/revolutionizing-data-how-payback-transformed-with-data-mesh">PAYBACK interview, Thoughtworks podcast&nbsp;↗</a> (most of the transcript read)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Days, cost and breaches for both sides, and the 240 cases</span><span class="note">Computed in your browser, checked against a separate Python version. The simple case was checked against the queue formula</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Every time, wage, tool price and error rate</span><span class="note">Assumed. You can change them, except the number of rules, the share of pipeline work that a platform leaves, and the length of a year</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Decide together</b><span>Only what breaks another domain.</span></div>
+      <div class="cheat-item"><b>Check by machine</b><span>Five of eight rules, no waiting.</span></div>
+      <div class="cheat-item"><b>Keep people for judgement</b><span>Three rules: 8 breaches, 0.2 extra days.</span></div>
+      <div class="cheat-item"><b>No platform</b><span>132% busy, $1,693,091 paid twice, 193 breaches.</span></div>
+      <div class="cheat-item"><b>240 groups</b><span>Domains 43, central 146, neither 51.</span></div>
+      <div class="cheat-item"><b>Close call</b><span>If one assumption turns the answer round, measure that one.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The domains can work, if the platform does. Somebody has to pay for both. Session 5 looks at who does the work, who gets the benefit, and why those are rarely the same people.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-data-mesh-operating-model-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="03-the-shared-platform.html">← Prev: The shared platform</a> &nbsp;·&nbsp; <a href="05-funding-and-staffing-it.html">Next: Funding and staffing it →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/dmo-live.js?v=1"></script>
+<script src="../assets/dmo-widgets.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

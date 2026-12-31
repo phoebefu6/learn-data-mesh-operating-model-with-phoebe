@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six sessions on data mesh for leaders: when a central team becomes a queue, where to cut domains, what a shared platform saves, rules checked by machine, who pays, and when to say no. With a queue simulation you can change. Free, by Phoebe Fu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Learn Data Mesh and the Data Operating Model with Phoebe">
+<meta property="og:description" content="Should each business unit own its data, and who pays? Send the same requests to a central team and to domains, and compare days, money and broken rules.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn Data Mesh and the Data Operating Model with Phoebe">
+<meta name="twitter:description" content="Should each business unit own its data, and who pays? Send the same requests to a central team and to domains, and compare days, money and broken rules.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Learn Data Mesh and the Data Operating Model with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.16); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: linear-gradient(180deg,#fff,var(--indigo-50)); padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+
+  .not-this { border: 1px solid var(--hairline); border-left: 4px solid var(--clay); border-radius: var(--radius); background: #fff; padding: 1.1rem 1.3rem; margin-top: 1.2rem; }
+  .not-this h3 { font-size: .95rem; font-weight: 800; margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn with Phoebe · Leadership</div>
+    <h1>Learn <span class="accent">Data Mesh</span> and the Data Operating Model with Phoebe</h1>
+    <p class="sub">Should each business unit own its data, and who pays? Some say the central data team is the problem. Others say the mesh was a fashion. Six sessions put both on the same bench, with a queue, a bill and a list of broken rules, so that you can answer for your own company.</p>
+    <div class="stats-row">
+      <div class="stat"><b data-count="6">6</b><span>sessions</span></div>
+      <div class="stat"><b data-count="2">2</b><span>shapes compared</span></div>
+      <div class="stat"><b data-count="240">240</b><span>groups tried</span></div>
+      <div class="stat"><b data-count="14">14</b><span>numbers you can change</span></div>
+      <div class="stat"><b data-count="45">45</b><span>min per session</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions 🎯 <span style="font-size:.85rem;font-weight:600;color:var(--muted)">· from "we wait too long" to a decision with a price</span></h2>
+      <p class="plede">The case is <strong>Varnholt</strong>, a constructed manufacturing group that makes pumps, valves and drives. It has 22 data people. No technical background needed. Three build-alongs offer a little Python, and you can follow without it.</p>
+    </div>
+
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-the-team-that-became-a-queue.html" style="--diff:#34D399">
+        <span class="cicon">🚦</span>
+        <span class="cnum">Session 1 · foundations</span>
+        <h3>The central team that became a queue</h3>
+        <p>Everybody likes the data team and everybody waits for it. Follow 120,000 requests, find the point where a good team breaks, and see what one more person would do.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span></span>
+      </a>
+      <a class="course-card" href="courses/02-domains-where-to-cut.html" style="--diff:#34D399">
+        <span class="cicon">✂️</span>
+        <span class="cnum">Session 2 · foundations</span>
+        <h3>Domains: where to cut</h3>
+        <p>The same company, cut five ways, with 24 constructed questions. See which cut breaks the most of them, and why too many domains cannot work at all.</p>
+        <span class="meta"><span class="pill">five cuts, one company</span></span>
+      </a>
+      <a class="course-card" href="courses/03-the-shared-platform.html" style="--diff:#FBBF24">
+        <span class="cicon">🧰</span>
+        <span class="cnum">Session 3 · core</span>
+        <h3>The shared platform</h3>
+        <p>Six domains, six sets of the same pipelines. Find out what a shared platform saves, when it pays for itself, and why half a platform is worse than you think.</p>
+        <span class="meta"><span class="pill">find the break-even</span></span>
+      </a>
+      <a class="course-card" href="courses/04-rules-checked-by-machine.html" style="--diff:#FB923C">
+        <span class="cicon">⚖️</span>
+        <span class="cnum">Session 4 · applied · bench night</span>
+        <h3>Rules set together, checked by machine</h3>
+        <p>The same requests go to one central team and to six domains. Compare days, money and broken rules. Then split with no platform and watch what happens.</p>
+        <span class="meta"><span class="pill amber">★ the bench</span></span>
+      </a>
+      <a class="course-card" href="courses/05-funding-and-staffing-it.html" style="--diff:#FB923C">
+        <span class="cicon">💶</span>
+        <span class="cnum">Session 5 · applied</span>
+        <h3>Funding and staffing it</h3>
+        <p>One domain does the work and another one gains. Four ways to split the bill, and how many people each shape really needs.</p>
+        <span class="meta"><span class="pill">who pays, who gains</span></span>
+      </a>
+      <a class="course-card" href="courses/06-when-to-say-no-to-mesh.html" style="--diff:#F87171">
+        <span class="cicon">🧭</span>
+        <span class="cnum">Session 6 · advanced</span>
+        <h3>When to say no to mesh</h3>
+        <p>A small group, a weak platform, a board that read an article. Six questions to ask, what the evidence can carry, and how to write a no that helps.</p>
+        <span class="meta"><span class="pill">ready for the board</span></span>
+      </a>
+    </div>
+
+    <div class="diff-legend">
+      <span><i style="background:#34D399"></i>foundations</span>
+      <span><i style="background:#FBBF24"></i>core</span>
+      <span><i style="background:#FB923C"></i>applied</span>
+      <span><i style="background:#F87171"></i>advanced</span>
+    </div>
+  </section>
+
+  <section class="section mm-section">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">All six sessions at a glance. Hover over a session to see its ideas. Click any box to open it.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <section class="section" id="passport">
+    <div class="paths" style="margin-top:0">
+      <h2>Your passport 🎫</h2>
+      <p class="plede">Clear all three quiz questions in a session and it gets stamped. Six stamps means you can say why a data team is slow, where to cut, what a platform saves, who pays, and when to leave the central team alone. Stamps live in this browser only.</p>
+    </div>
+    <div class="pp-strip"></div>
+  </section>
+
+  <section class="section">
+    <div class="not-this">
+      <h3>What this is not, so you land in the right place 🧭</h3>
+      <div class="tablescroll"><table class="clean">
+        <tr><th>If your question is</th><th>Go here instead</th></tr>
+        <tr><td>Which shape should our data team have in general?</td><td><a href="https://phoebefu6.github.io/learn-data-strategy-with-phoebe/courses/04-operating-model.html">Data Strategy, session 4&nbsp;↗</a></td></tr>
+        <tr><td>Warehouse, lakehouse or mesh: which technical design?</td><td><a href="https://phoebefu6.github.io/learn-data-architecture-with-phoebe/">Data Architecture&nbsp;↗</a></td></tr>
+        <tr><td>What do two teams promise each other about one data set?</td><td><a href="https://phoebefu6.github.io/learn-data-contracts-with-phoebe/">Data Contracts&nbsp;↗</a></td></tr>
+        <tr><td>Who sits on the council, and who is a data owner?</td><td><a href="https://phoebefu6.github.io/learn-data-governance-with-phoebe/courses/07-operating-model.html">Data Governance, session 7&nbsp;↗</a></td></tr>
+        <tr><td>Which roles do I hire first?</td><td><a href="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/">Hiring a Data Team&nbsp;↗</a></td></tr>
+        <tr><td>How do I show each team its cloud bill?</td><td><a href="https://phoebefu6.github.io/learn-finops-with-phoebe/">FinOps&nbsp;↗</a></td></tr>
+        <tr><td><strong>Should the business units own their data, what would it cost, and who pays?</strong></td><td><strong>you are in the right place</strong></td></tr>
+      </table></div>
+      <p style="margin-top:.7rem;font-size:.86rem;color:var(--muted)"><strong>Not covered:</strong> choosing a platform product, building a data catalog, the technical design, and how to lead people through a reorganisation.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths">
+      <h2>Choose your path 🗺️</h2>
+      <p class="plede">Three ways in, depending on what is on your desk.</p>
+      <div class="path"><b>👔 I approve the money</b>
+        <a class="pstep" href="courses/01-the-team-that-became-a-queue.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-funding-and-staffing-it.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-when-to-say-no-to-mesh.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">why it is slow, who pays, when to refuse</span>
+      </div>
+      <div class="path"><b>🧩 I run a data team</b>
+        <a class="pstep" href="courses/01-the-team-that-became-a-queue.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-domains-where-to-cut.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-the-shared-platform.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-rules-checked-by-machine.html">4</a>
+        <span style="font-size:.82rem;color:var(--muted)">the queue, the cut, the platform, the rules</span>
+      </div>
+      <div class="path"><b>🎯 The whole way</b>
+        <a class="pstep" href="courses/01-the-team-that-became-a-queue.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-domains-where-to-cut.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-the-shared-platform.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-rules-checked-by-machine.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-funding-and-staffing-it.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-when-to-say-no-to-mesh.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">from a complaint to a decision you can defend</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>What is honest here 🧾</h2>
+      <p class="plede">The company is constructed. The arithmetic is real. Where people disagree, both sides are shown.</p>
+    </div>
+    <div class="tablescroll"><table class="clean">
+      <tr><th>Claim</th><th>Status</th></tr>
+        <tr><td>Days, load, cost and breaches on the bench</td><td><strong>Really computed</strong> in your browser, with a fixed starting number. A separate Python version gives the same results</td></tr>
+        <tr><td>The queue behind it</td><td><strong>Checked.</strong> In three simple cases the simulation comes within 5% of the standard formula</td></tr>
+        <tr><td>Work times, wages, tool prices, error rates</td><td><strong>Assumed.</strong> You can change 14 of them on the bench. A few fixed ones are listed beside it</td></tr>
+        <tr><td>How often each side is ahead</td><td><strong>Belongs to our grid.</strong> 240 constructed groups. It does not say how often a mesh works in real companies</td></tr>
+        <tr><td>Does data mesh work?</td><td><strong>Contested, thin evidence.</strong> What we read is people describing their own projects, and vendors describing their customers. None of our sources measured before and after with a comparison group</td></tr>
+        <tr><td>Varnholt</td><td><strong>Constructed.</strong> The group, its people, its questions and its numbers</td></tr>
+        <tr><td>Gartner on data mesh, and the book Team Topologies</td><td><strong>Reported.</strong> We could not open Gartner's page and did not open the book. Each is marked where it is used</td></tr>
+        <tr><td>Papers and long articles</td><td><strong>Often read in part.</strong> The note beside each source says which part</td></tr>
+    </table></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-data-mesh-operating-model-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span>Neighbours on the shelf: <a href="https://phoebefu6.github.io/learn-data-architecture-with-phoebe/">Data Architecture&nbsp;↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-data-contracts-with-phoebe/">Data Contracts&nbsp;↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-data-strategy-with-phoebe/">Data Strategy&nbsp;↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {
+  "title": "Data\nMesh",
+  "centerColor": "#482836",
+  "sessions": [
+    {
+      "label": "The team that\nbecame a queue",
+      "href": "courses/01-the-team-that-became-a-queue.html",
+      "color": "#34D399",
+      "concepts": [
+        {
+          "label": "A full team",
+          "href": "courses/01-the-team-that-became-a-queue.html"
+        },
+        {
+          "label": "Changing area",
+          "href": "courses/01-the-team-that-became-a-queue.html"
+        },
+        {
+          "label": "Four principles",
+          "href": "courses/01-the-team-that-became-a-queue.html"
+        }
+      ]
+    },
+    {
+      "label": "Domains:\nwhere to cut",
+      "href": "courses/02-domains-where-to-cut.html",
+      "color": "#34D399",
+      "concepts": [
+        {
+          "label": "Five cuts",
+          "href": "courses/02-domains-where-to-cut.html"
+        },
+        {
+          "label": "Border questions",
+          "href": "courses/02-domains-where-to-cut.html"
+        },
+        {
+          "label": "One customer number",
+          "href": "courses/02-domains-where-to-cut.html"
+        }
+      ]
+    },
+    {
+      "label": "The shared\nplatform",
+      "href": "courses/03-the-shared-platform.html",
+      "color": "#FBBF24",
+      "concepts": [
+        {
+          "label": "Paid twice",
+          "href": "courses/03-the-shared-platform.html"
+        },
+        {
+          "label": "The break-even",
+          "href": "courses/03-the-shared-platform.html"
+        },
+        {
+          "label": "Half a platform",
+          "href": "courses/03-the-shared-platform.html"
+        }
+      ]
+    },
+    {
+      "label": "Rules checked\nby machine",
+      "href": "courses/04-rules-checked-by-machine.html",
+      "color": "#FB923C",
+      "concepts": [
+        {
+          "label": "Decide together",
+          "href": "courses/04-rules-checked-by-machine.html"
+        },
+        {
+          "label": "Check by machine",
+          "href": "courses/04-rules-checked-by-machine.html"
+        },
+        {
+          "label": "Who is ahead when",
+          "href": "courses/04-rules-checked-by-machine.html"
+        }
+      ]
+    },
+    {
+      "label": "Funding and\nstaffing it",
+      "href": "courses/05-funding-and-staffing-it.html",
+      "color": "#FB923C",
+      "concepts": [
+        {
+          "label": "Who gains",
+          "href": "courses/05-funding-and-staffing-it.html"
+        },
+        {
+          "label": "Four ways to pay",
+          "href": "courses/05-funding-and-staffing-it.html"
+        },
+        {
+          "label": "People you need",
+          "href": "courses/05-funding-and-staffing-it.html"
+        }
+      ]
+    },
+    {
+      "label": "When to say\nno to mesh",
+      "href": "courses/06-when-to-say-no-to-mesh.html",
+      "color": "#F87171",
+      "concepts": [
+        {
+          "label": "The small group",
+          "href": "courses/06-when-to-say-no-to-mesh.html"
+        },
+        {
+          "label": "What evidence says",
+          "href": "courses/06-when-to-say-no-to-mesh.html"
+        },
+        {
+          "label": "Six questions",
+          "href": "courses/06-when-to-say-no-to-mesh.html"
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

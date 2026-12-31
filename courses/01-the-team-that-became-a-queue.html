@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. A central data team answers in days, then in weeks, and nobody did anything wrong. See how a full team turns into a queue, what a data mesh promises, and what one more person would do.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The central team that became a queue - learn data mesh operating model with phoebe">
+<meta property="og:description" content="Session 1 of 6. Why did the data team get slow? Fill a queue with 120,000 requests, find the point where it breaks, and measure your own with three dates.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/courses/01-the-team-that-became-a-queue.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The central team that became a queue - learn data mesh operating model with phoebe">
+<meta name="twitter:description" content="Session 1 of 6. Why did the data team get slow? Fill a queue with 120,000 requests, find the point where it breaks, and measure your own with three dates.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 1 · The central team that became a queue - learn data mesh operating model with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-data-mesh-operating-model-with-phoebe</a> / Session 1 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Data Mesh with Phoebe · Session 1 of 6</div>
+    <h1>The central team that <span class="accent">became a queue</span></h1>
+    <p class="sub">Everybody at Varnholt likes the data team. Everybody also waits for it. Tonight you find out why a good team gets slow, and what the people who sell a data mesh say they would do about it.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Foundations</span>
+      <span class="chip audience">Leaders and data leads</span>
+      <span class="chip audience">No code needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · How a team turns into a queue</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: measure a queue</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Varnholt makes pumps, valves and drives. It has 6,500 employees and one central data team of 22 people. Twelve times a week somebody asks that team a question. An answer takes 12 working days. The head of valves has had enough: "Give me my own data people." The finance director asks who pays for that. Varnholt is constructed, and so are its people and its numbers.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You can say whether your own data team is too full or too slow, with three dates for each request, and you know the four parts of a data mesh and the problem each part is there to repair.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers load, waiting time</span>
+      <h2>Slow does not mean lazy</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A team that is always busy looks efficient. For the person who waits, it is the worst case. We sent 120,000 random requests through Varnholt's team on a computer and counted the days.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Days a request waits for a central team of 22 people: almost nothing at 8, 9 and 10 requests a week, 0.6 days at 11, 4.5 days at 12. From about 12.7 a week the team never catches up.">
+        <defs>
+          <filter id="s1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s1aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#76475B" stroke-width="1" opacity=".5"/></pattern>
+        </defs>
+        <style>
+          .s1aH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s1aL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s1aS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s1aN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+          .s1aV { font: 800 17px Inter, sans-serif; fill: #482836; }
+          .s1aX { font: 800 12px Inter, sans-serif; fill: #991B1B; }
+        </style>
+        <g filter="url(#s1aSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="627" y="44" width="217" height="192" rx="2" fill="url(#s1aHc)"/>
+          <path d="M80 40 L80 236 L850 236"/>
+          <path d="M110 235.62 C220 234.86 330 232.2 440 212.44 C495 186.6 528 133.4 550 64.62" stroke="#76475B" stroke-width="4"/>
+          <circle cx="110" cy="235.62" r="6" fill="#FFFFFF"/>
+          <circle cx="220" cy="234.86" r="6" fill="#FFFFFF"/>
+          <circle cx="330" cy="231.06" r="6" fill="#FFFFFF"/>
+          <circle cx="440" cy="212.44" r="6" fill="#FFFFFF"/>
+          <circle cx="550" cy="64.62" r="6" fill="#B5EC8D" stroke="#2E6308"/>
+          <path d="M627 44 L627 236" stroke="#991B1B" stroke-dasharray="6 5"/>
+          <rect x="641" y="108" width="172" height="52" rx="7" fill="#FFFFFF"/>
+        </g>
+        <text class="s1aH" x="40" y="26">DAYS A REQUEST WAITS, BY REQUESTS A WEEK</text>
+        <text class="s1aL" x="110" y="256" text-anchor="middle">8</text>
+        <text class="s1aL" x="220" y="256" text-anchor="middle">9</text>
+        <text class="s1aL" x="330" y="256" text-anchor="middle">10</text>
+        <text class="s1aL" x="440" y="256" text-anchor="middle">11</text>
+        <text class="s1aL" x="550" y="256" text-anchor="middle">12</text>
+        <text class="s1aL" x="660" y="256" text-anchor="middle">13</text>
+        <text class="s1aL" x="770" y="256" text-anchor="middle">14</text>
+        <text class="s1aV" x="536" y="68.62" text-anchor="end">4.5 days</text>
+        <text class="s1aL" x="440" y="198.44" text-anchor="middle">0.6</text>
+        <text class="s1aL" x="330" y="217.06" text-anchor="middle">0.1</text>
+        <text class="s1aX" x="653" y="130">About 12.7 a week</text>
+        <text class="s1aS" x="653" y="148">the team can do no more</text>
+        <text class="s1aN" x="40" y="290">Varnholt, 22 data people. At 10 a week the team is 65% busy. At 12 it is 89% busy. At 14 the queue never ends.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - two more requests a week turned nothing into days</figcaption>
+    </figure>
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Why the line bends<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Requests do not come evenly. Some weeks bring eight, some bring sixteen. A team with free time takes in the busy week. A team with no free time pushes it into next week, and the week after.</p>
+        <p>At 10 requests a week, Varnholt's team is 65% busy and a request waits about an hour. At 12 it is 89% busy and a request waits 4.5 days. That is 20% more requests, and a very different team to work with.</p>
+        <p>Around 12.7 a week it reaches its limit. At 14, about 59 requests are still open after a year, and the number keeps growing.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>How sure is 4.5 days?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Not very. One run is a sample. With five other starting numbers, the time to an answer came out between 11.3 and 13.7 days. We quote 12.0, from one fixed run, so that you can repeat it.</p>
+        <p>Everything that goes into it is assumed: five days of work for a request, how much that varies, and requests that arrive at random with no busy season. The shape of the curve is well known. The numbers are Varnholt's.</p>
+      </div>
+    </details>
+    <div class="callout tip">
+      <p><strong>Seen this curve before?</strong> <a href="https://phoebefu6.github.io/learn-data-architecture-with-phoebe/courses/02-warehouse-lakehouse-or-mesh.html">Data Architecture, session 2&nbsp;↗</a> uses a formula to ask whether to split a small team. Here we follow each request, and we count money and mistakes too.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers changing between areas</span>
+      <h2>A full team also gets slower</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The central team answers questions about pump tests in the morning and unpaid invoices in the afternoon. Each change costs time, because the person has to learn how that part of the company works.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hands-on days for one request at the central team. The work is 5.4 days. Changing to another business area adds 0.6 days at 8 requests a week, 1.1 at 10, 2.0 at 12 and 2.5 at 14.">
+        <defs>
+          <filter id="s1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s1bH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s1bL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s1bS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s1bN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+        </style>
+        <g filter="url(#s1bSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="190" y="48" width="378" height="28" rx="3" fill="#DEC4CF"/>
+          <rect x="568" y="48" width="39.2" height="28" rx="3" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="190" y="90" width="378" height="28" rx="3" fill="#DEC4CF"/>
+          <rect x="568" y="90" width="73.5" height="28" rx="3" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="190" y="132" width="378" height="28" rx="3" fill="#DEC4CF"/>
+          <rect x="568" y="132" width="143.5" height="28" rx="3" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="190" y="174" width="378" height="28" rx="3" fill="#DEC4CF"/>
+          <rect x="568" y="174" width="174.3" height="28" rx="3" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="190" y="226" width="16" height="16" rx="3" fill="#B5EC8D" stroke="#2E6308"/>
+        </g>
+        <text class="s1bH" x="40" y="28">HANDS-ON DAYS FOR ONE REQUEST</text>
+        <text class="s1bL" x="40" y="67">8 requests a week</text>
+        <text class="s1bL" x="379" y="67" text-anchor="middle">5.4 days of work</text>
+        <text class="s1bH" x="619.2" y="67">6.0 days</text>
+        <text class="s1bL" x="40" y="109">10 requests a week</text>
+        <text class="s1bL" x="379" y="109" text-anchor="middle">5.4 days of work</text>
+        <text class="s1bH" x="653.5" y="109">6.5 days</text>
+        <text class="s1bL" x="604.75" y="109" text-anchor="middle">1.1</text>
+        <text class="s1bL" x="40" y="151">12 requests a week</text>
+        <text class="s1bL" x="379" y="151" text-anchor="middle">5.4 days of work</text>
+        <text class="s1bH" x="723.5" y="151">7.5 days</text>
+        <text class="s1bL" x="639.75" y="151" text-anchor="middle">2.0</text>
+        <text class="s1bL" x="40" y="193">14 requests a week</text>
+        <text class="s1bL" x="379" y="193" text-anchor="middle">5.4 days of work</text>
+        <text class="s1bH" x="754.3" y="193">7.9 days</text>
+        <text class="s1bL" x="655.15" y="193" text-anchor="middle">2.5</text>
+        <text class="s1bS" x="214" y="239">time lost because the person has to learn another business area first</text>
+        <text class="s1bN" x="40" y="272">A quiet team can wait for the person who knows pumps. A busy team gives pumps to whoever is free.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a busy team also gets slower</figcaption>
+    </figure>
+    <details class="card">
+      <summary><span class="mode live">Live</span>The part that knowledge plays<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>On the bench, a request takes 5.4 days if the person was already working in that area. If not, we add 3 days. That number is assumed, and it matters a lot.</p>
+        <p>A quiet team can hand the pump question to the person who did the last one. A full team cannot be so careful. So the change happens in 35% of requests at 10 a week, and in 68% at 12 a week.</p>
+        <p>This is the real argument for data people inside the business. They do not work faster. They do not have to start again each time.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Hire one person first<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Before anybody changes the whole company, try the boring answer. One more person brings Varnholt from 12.0 days to 8.3. Two bring it to 7.1. One person costs $95,000 a year on this bench.</p>
+        <p>This works today. It works less well every year if requests keep growing. At 14 a week the central team needs 26 people to bring the average wait under five days.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the four principles</span>
+      <h2>What a data mesh promises</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">In 2019 Zhamak Dehghani, then at Thoughtworks, wrote that the central data team is the problem. Her answer was to let each business area own and serve its data. She called it a data mesh.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four principles in a chain. Domains own data, but then data gets stuck. So data is a product, but then every domain builds the same tools. So there is a shared platform, but then every domain has its own rules. So rules are set together.">
+        <defs>
+          <filter id="s1cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s1cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24141B" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s1cH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s1cL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s1cS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s1cN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+        </style>
+        <g filter="url(#s1cSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="54" width="144" height="66" rx="7" transform="rotate(-0.4 112 87)" fill="#B5EC8D" stroke="#2E6308"/>
+          <rect x="262" y="54" width="144" height="66" rx="7" transform="rotate(0.3 334 87)" fill="#DEC4CF"/>
+          <rect x="484" y="54" width="144" height="66" rx="7" transform="rotate(-0.3 556 87)" fill="#DEC4CF"/>
+          <rect x="706" y="54" width="144" height="66" rx="7" transform="rotate(0.4 778 87)" fill="#DEC4CF"/>
+          <path d="M112 124 C112 160 128 172 146 174"/>
+          <rect x="150" y="150" width="146" height="50" rx="18" fill="#FFFFFF"/>
+          <path d="M302 172 C320 168 330 150 334 128" marker-end="url(#s1cAr)"/>
+          <path d="M334 124 C334 160 350 172 368 174"/>
+          <rect x="372" y="150" width="146" height="50" rx="18" fill="#FFFFFF"/>
+          <path d="M524 172 C542 168 552 150 556 128" marker-end="url(#s1cAr)"/>
+          <path d="M556 124 C556 160 572 172 590 174"/>
+          <rect x="594" y="150" width="146" height="50" rx="18" fill="#FFFFFF"/>
+          <path d="M746 172 C764 168 774 150 778 128" marker-end="url(#s1cAr)"/>
+        </g>
+        <text class="s1cH" x="40" y="30">FOUR PRINCIPLES, EACH ONE REPAIRS THE ONE BEFORE</text>
+        <text class="s1cH" x="112" y="82" text-anchor="middle">Domains own data</text>
+        <text class="s1cS" x="112" y="102" text-anchor="middle">the team that makes it</text>
+        <text class="s1cH" x="334" y="82" text-anchor="middle">Data as a product</text>
+        <text class="s1cS" x="334" y="102" text-anchor="middle">somebody looks after it</text>
+        <text class="s1cH" x="556" y="82" text-anchor="middle">Shared platform</text>
+        <text class="s1cS" x="556" y="102" text-anchor="middle">tools for everyone</text>
+        <text class="s1cH" x="778" y="82" text-anchor="middle">Rules set together</text>
+        <text class="s1cS" x="778" y="102" text-anchor="middle">checked by machine</text>
+        <text class="s1cL" x="223" y="171" text-anchor="middle">Then data gets</text>
+        <text class="s1cL" x="223" y="188" text-anchor="middle">stuck in its domain</text>
+        <text class="s1cL" x="445" y="171" text-anchor="middle">Then every domain</text>
+        <text class="s1cL" x="445" y="188" text-anchor="middle">builds the same tools</text>
+        <text class="s1cL" x="667" y="171" text-anchor="middle">Then every domain</text>
+        <text class="s1cL" x="667" y="188" text-anchor="middle">has its own rules</text>
+        <text class="s1cN" x="40" y="232">Take only the first box and you get its problem as well. Dehghani argues that the four belong together.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - ownership is the first of four, not the whole idea</figcaption>
+    </figure>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Four parts, in plain words<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <div class="tablescroll"><table class="clean"><tr><th>The principle</th><th>In plain words</th><th>What goes wrong without it</th></tr><tr><td>Domain ownership</td><td>The part of the business that makes the data also looks after it</td><td>A central team that knows a little about everything</td></tr><tr><td>Data as a product</td><td>Somebody is responsible for the people who use it</td><td>Data that is owned and still useless to others</td></tr><tr><td>Self-serve platform</td><td>One team builds the tools, all domains use them</td><td>The same pipelines, built and paid for many times</td></tr><tr><td>Federated governance</td><td>Domains agree on a few common rules, and software checks them</td><td>Every domain has its own word for a customer</td></tr></table></div>
+        <p>The names come from <a href="https://martinfowler.com/articles/data-mesh-principles.html">Dehghani, 2020&nbsp;↗</a> (most sections read). The middle column is ours. She writes that the four together are needed. It is a claim by the person who proposed the idea. It is not a measured result.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>A domain, a product, a platform<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A <strong>domain</strong> is a part of the business with its own work and its own words, for example service visits. A <strong>data product</strong> is data that somebody keeps correct, describes, and offers to others. A <strong>platform</strong> is the set of tools a central team builds so that others do not have to.</p>
+        <p><a href="https://phoebefu6.github.io/learn-data-product-with-phoebe/">Data Product&nbsp;↗</a> teaches the second word properly. <a href="https://phoebefu6.github.io/learn-data-strategy-with-phoebe/courses/04-operating-model.html">Data Strategy, session 4&nbsp;↗</a> compares three shapes of team, and mesh is only one way to spread the work.</p>
+      </div>
+    </details>
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>A German manufacturer, called Alpha in the study, had IT teams that could not keep up. The same customer had different numbers in different systems. Researchers held 25 interviews there in 2023. <a href="https://www.alexandria.unisg.ch/server/api/core/bitstreams/87edaae9-7dcd-4c9b-9574-188853d9f848/content">Kernstock and others, 2024&nbsp;↗</a> (read to page 13 of 16).</p>
+      <p>Another group interviewed 15 people who work on data mesh projects. Fewer bottlenecks was the first reason on their list. Another reason was the fear of missing the trend. <a href="https://arxiv.org/abs/2302.01713">Bode and others, 2024&nbsp;↗</a> (authors' version, most of it read). Ask yourself which of the two you hear in your own company.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Find out why your team is slow</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Fill Varnholt's queue first. Then use the same three dates for your own team. If you have no list of requests, that is your first finding.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 214" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One request on a time line: asked on day 0, picked up on day 4.5, answered on day 12. Three dates are enough to measure waiting and work.">
+        <defs>
+          <filter id="s1dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s1dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#76475B" stroke-width="1" opacity=".5"/></pattern>
+        </defs>
+        <style>
+          .s1dH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s1dL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s1dS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s1dN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+        </style>
+        <g filter="url(#s1dSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="70" y="84" width="278" height="40" rx="4" fill="#FFFFFF"/>
+          <rect x="70" y="84" width="278" height="40" rx="2" fill="url(#s1dHc)"/>
+          <rect x="150" y="92" width="118" height="24" rx="4" fill="#FFFFFF" stroke="#FFFFFF"/>
+          <rect x="348" y="84" width="464" height="40" rx="4" fill="#DEC4CF"/>
+          <circle cx="70" cy="104" r="8" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="348" cy="104" r="8" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="812" cy="104" r="8" fill="#B5EC8D" stroke="#2E6308"/>
+        </g>
+        <text class="s1dH" x="40" y="30">ONE AVERAGE REQUEST AT VARNHOLT</text>
+        <text class="s1dH" x="62" y="64">Asked</text>
+        <text class="s1dS" x="62" y="146">day 0</text>
+        <text class="s1dH" x="348" y="64" text-anchor="middle">Picked up</text>
+        <text class="s1dS" x="348" y="146" text-anchor="middle">day 4.5</text>
+        <text class="s1dH" x="812" y="64" text-anchor="middle">Answered</text>
+        <text class="s1dS" x="812" y="146" text-anchor="middle">day 12.0</text>
+        <text class="s1dL" x="209" y="109" text-anchor="middle">4.5 waiting</text>
+        <text class="s1dL" x="580" y="109" text-anchor="middle">7.5 being worked on</text>
+        <text class="s1dN" x="40" y="190">Long wait, short work: the team is too full. Short wait, long work: more people will not help much.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - three dates tell you which problem you have</figcaption>
+    </figure>
+
+    <div id="dmo-queue"></div>
+    <div class="steps">
+      <div class="step">
+        <p><strong>Start at 12 requests a week and 22 people.</strong> An answer takes 12.0 days: 4.5 waiting and 7.5 of work. One request in ten takes longer than 26.1 days. That is the one people talk about at lunch.</p>
+      </div>
+      <div class="step">
+        <p><strong>Make it worse.</strong> Press 13, then 14. The team is 111% busy and the queue never ends. Now press 23, 24 and 26 people. How many do you need before it feels normal again?</p>
+      </div>
+      <div class="step">
+        <p><strong>Try the formula.</strong> This is the standard formula for a queue with random arrivals. Save it, run it, then change the two numbers.</p>
+        <div class="prompt-box good"><span class="label">★ Save as wait.py</span>def days_waiting(per_week, days, people):
+    """Average wait when requests come at random and all people share one list."""
+    work = per_week / 5 * days          # days of work arriving each day
+    if work &gt;= people:
+        return None                     # more arrives than the team can finish
+    total, term = 0.0, 1.0
+    for k in range(people):
+        total, term = total + term, term * work / (k + 1)
+    last = term * people / (people - work)
+    return last / (total + last) * days / (people - work)
+
+PEOPLE, DAYS = 20, 7.5                  # change these two to your own team
+for per_week in (8, 10, 12, 13, 14):
+    wait = days_waiting(per_week, DAYS, PEOPLE)
+    busy = per_week / 5 * DAYS / PEOPLE
+    print(f"{per_week:3} a week  {busy:4.0%} busy  ",
+          "never catches up" if wait is None else f"{wait:4.1f} days waiting")</div>
+      </div>
+      <div class="step">
+        <p><strong>Compare.</strong> The formula says 2.1 days at 12 a week. Our simulation says 4.5. The formula mixes all requests together at an average of 7.5 days. In the simulation, requests take longer exactly when the queue is long, because nobody who knows the area is free.</p>
+        <div class="prompt-box"><span class="label">What it prints</span>  8 a week   60% busy    0.0 days waiting
+ 10 a week   75% busy    0.2 days waiting
+ 12 a week   90% busy    2.1 days waiting
+ 13 a week   98% busy   13.1 days waiting
+ 14 a week  105% busy   never catches up</div>
+      </div>
+      <div class="step">
+        <p><strong>Now your team.</strong> Take the last 20 finished requests. Write three dates for each: asked, picked up, answered. Work out the average wait and the average work.</p>
+      </div>
+      <div class="step">
+        <p><strong>Say it in one sentence.</strong> For example: "A request waits 9 days and takes 4, so we are too full, not too slow." Keep it. Session 5 puts a price on it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 2</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Ask for the list.</strong> If your data team has no list of requests with dates, start one tomorrow. A shared sheet is enough.</li>
+      <li><strong>Count the changes.</strong> For one week, write down how often one data person moves to another business area.</li>
+      <li><strong>Ask the person who waits longest</strong> what they do in the meantime. Many build their own copy.</li>
+      <li><strong>Write down your 24 most common questions.</strong> You need them in session 2.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 1 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Varnholt's team goes from 10 requests a week to 12. What happens to the wait?</p>
+      <button class="qopt" type="button">A · It grows by 20%</button>
+      <button class="qopt" type="button">B · It stays the same, because the team has 22 people</button>
+      <button class="qopt" type="button">C · It goes from about an hour to 4.5 days</button>
+      <button class="qopt" type="button">D · It doubles</button>
+      <p class="qwhy">0.1 days is about an hour. The team went from 65% busy to 89% busy, so it had no free time left for a bad week.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Why does one request take more hands-on time when the team is full?</p>
+      <button class="qopt" type="button">A · The next free person often does not know that business area</button>
+      <button class="qopt" type="button">B · People get tired</button>
+      <button class="qopt" type="button">C · Requests become harder</button>
+      <button class="qopt" type="button">D · The tools slow down</button>
+      <p class="qwhy">On the bench the change to another area costs 3 days. It happens in 35% of requests at 10 a week and in 68% at 12.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · A company gives each business area its own data and does nothing else. What does Dehghani's argument predict?</p>
+      <button class="qopt" type="button">A · A finished data mesh</button>
+      <button class="qopt" type="button">B · Lower costs at once</button>
+      <button class="qopt" type="button">C · Nothing changes</button>
+      <button class="qopt" type="button">D · Data gets stuck in each area, and tools are built many times</button>
+      <p class="qwhy">Ownership is the first of four principles. The other three repair what it breaks.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Domains own and serve their data; the central team as a bottleneck</span><span class="note"><a href="https://martinfowler.com/articles/data-monolith-to-mesh.html">Dehghani, 2019&nbsp;↗</a> (most sections read)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The four principles, and that they belong together</span><span class="note"><a href="https://martinfowler.com/articles/data-mesh-principles.html">Dehghani, 2020&nbsp;↗</a> (most sections read)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Why companies try it: 15 interviews</span><span class="note"><a href="https://arxiv.org/abs/2302.01713">Bode and others, 2024&nbsp;↗</a> (authors' version, most of it read)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">A manufacturer with overloaded IT teams: 25 interviews</span><span class="note"><a href="https://www.alexandria.unisg.ch/server/api/core/bitstreams/87edaae9-7dcd-4c9b-9574-188853d9f848/content">Kernstock and others, 2024&nbsp;↗</a> (read to page 13 of 16)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Waiting time, work and limits at Varnholt</span><span class="note">Computed in your browser and checked against a separate Python version. The simple case was also checked against the queue formula</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Days of work, days lost by changing area, wages</span><span class="note">Assumed</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Busy is not fast</b><span>65% busy: an hour. 89% busy: 4.5 days.</span></div>
+      <div class="cheat-item"><b>The limit</b><span>About 12.7 requests a week for 22 people.</span></div>
+      <div class="cheat-item"><b>Changing area costs time</b><span>68% of requests at 12 a week, 3 days each.</span></div>
+      <div class="cheat-item"><b>Hire first</b><span>One more person: from 12.0 days to 8.3.</span></div>
+      <div class="cheat-item"><b>Three dates</b><span>Asked, picked up, answered.</span></div>
+      <div class="cheat-item"><b>Four principles</b><span>Ownership, product, platform, shared rules. Not only the first.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>You know why the team is slow. The head of valves still wants his own people. If Varnholt splits the work, where does it cut? Session 2 cuts the same company five ways and counts what each cut breaks.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 1 of 6 · learn-data-mesh-operating-model-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="02-domains-where-to-cut.html">Next: Domains: where to cut →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/dmo-live.js?v=1"></script>
+<script src="../assets/dmo-widgets.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

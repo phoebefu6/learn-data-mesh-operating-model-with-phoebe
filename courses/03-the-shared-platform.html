@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. Six domains that each build the same pipelines pay six times. Work out what a shared platform saves, when it breaks even, and why a half-built one can be the worst of both.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The shared platform - learn data mesh operating model with phoebe">
+<meta property="og:description" content="Session 3 of 6. What does a shared platform save, and when does it pay? Find the break-even, then see what half a platform does to 22 people.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/courses/03-the-shared-platform.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The shared platform - learn data mesh operating model with phoebe">
+<meta name="twitter:description" content="Session 3 of 6. What does a shared platform save, and when does it pay? Find the break-even, then see what half a platform does to 22 people.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-data-mesh-operating-model-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 3 · The shared platform - learn data mesh operating model with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-data-mesh-operating-model-with-phoebe</a> / Session 3 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Data Mesh with Phoebe · Session 3 of 6</div>
+    <h1>The <span class="accent">shared platform</span></h1>
+    <p class="sub">Six domains, six ways to load data, six ways to give access. Everybody is busy and most of it is the same work. Tonight you find out when a shared platform earns its price, and when it only takes your best people away.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Core</span>
+      <span class="chip audience">Leaders and data leads</span>
+      <span class="chip audience">A little Python helps</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · What is paid twice</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: find the break-even</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Varnholt chose six domains: pumps, valves, drives, supply, service and finance. Within a month, three of them had bought different tools to load the same kind of file. The head of the central team says she can build one platform for all of them, with four people. The finance director wants to know what it saves. Varnholt is constructed. All costs tonight are assumed.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You know how many requests and domains a platform needs to pay for itself, and you can test in one hour whether yours is a platform or another queue.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers duplicated work</span>
+      <h2>The same work, six times</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Before anybody can answer a question, data has to be loaded, cleaned, protected and watched. Without a shared platform each domain does this alone.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: six domains each build loading, cleaning, access and monitoring, for 900,000 dollars of tools a year. Right: one platform holds the four and each domain keeps a thin layer, for 540,000 dollars a year.">
+        <defs>
+          <filter id="s3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s3aH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s3aL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s3aS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s3aN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+        </style>
+        <g filter="url(#s3aSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="42" width="60" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="40" y="76" width="60" height="24" rx="3" fill="#FFFFFF"/>
+          <rect x="40" y="104" width="60" height="24" rx="3" fill="#FFFFFF"/>
+          <rect x="40" y="132" width="60" height="24" rx="3" fill="#FFFFFF"/>
+          <rect x="40" y="160" width="60" height="24" rx="3" fill="#FFFFFF"/>
+          <rect x="520" y="42" width="48" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="520" y="76" width="48" height="20" rx="3" fill="#FFFFFF"/>
+          <rect x="108" y="42" width="60" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="108" y="76" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="108" y="104" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="108" y="132" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="108" y="160" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="574" y="42" width="48" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="574" y="76" width="48" height="20" rx="3" fill="#FFFFFF"/>
+          <rect x="176" y="42" width="60" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="176" y="76" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="176" y="104" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="176" y="132" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="176" y="160" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="628" y="42" width="48" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="628" y="76" width="48" height="20" rx="3" fill="#FFFFFF"/>
+          <rect x="244" y="42" width="60" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="244" y="76" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="244" y="104" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="244" y="132" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="244" y="160" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="682" y="42" width="48" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="682" y="76" width="48" height="20" rx="3" fill="#FFFFFF"/>
+          <rect x="312" y="42" width="60" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="312" y="76" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="312" y="104" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="312" y="132" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="312" y="160" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="736" y="42" width="48" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="736" y="76" width="48" height="20" rx="3" fill="#FFFFFF"/>
+          <rect x="380" y="42" width="60" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="380" y="76" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="380" y="104" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="380" y="132" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="380" y="160" width="60" height="24" rx="3" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="790" y="42" width="48" height="28" rx="4" fill="#DEC4CF"/>
+          <rect x="790" y="76" width="48" height="20" rx="3" fill="#FFFFFF"/>
+          <rect x="520" y="102" width="318" height="86" rx="5" fill="#B5EC8D" stroke="#2E6308"/>
+        </g>
+        <text class="s3aH" x="40" y="28">EACH DOMAIN BUILDS ITS OWN</text>
+        <text class="s3aH" x="520" y="28">ONE PLATFORM, SIX THIN LAYERS</text>
+        <text class="s3aS" x="70" y="60" text-anchor="middle">Pumps</text>
+        <text class="s3aS" x="70" y="92" text-anchor="middle">load</text>
+        <text class="s3aS" x="70" y="120" text-anchor="middle">clean</text>
+        <text class="s3aS" x="70" y="148" text-anchor="middle">access</text>
+        <text class="s3aS" x="70" y="176" text-anchor="middle">watch</text>
+        <text class="s3aS" x="544" y="60" text-anchor="middle">Pumps</text>
+        <text class="s3aS" x="138" y="60" text-anchor="middle">Valves</text>
+        <text class="s3aS" x="138" y="92" text-anchor="middle">load</text>
+        <text class="s3aS" x="138" y="120" text-anchor="middle">clean</text>
+        <text class="s3aS" x="138" y="148" text-anchor="middle">access</text>
+        <text class="s3aS" x="138" y="176" text-anchor="middle">watch</text>
+        <text class="s3aS" x="598" y="60" text-anchor="middle">Valves</text>
+        <text class="s3aS" x="206" y="60" text-anchor="middle">Drives</text>
+        <text class="s3aS" x="206" y="92" text-anchor="middle">load</text>
+        <text class="s3aS" x="206" y="120" text-anchor="middle">clean</text>
+        <text class="s3aS" x="206" y="148" text-anchor="middle">access</text>
+        <text class="s3aS" x="206" y="176" text-anchor="middle">watch</text>
+        <text class="s3aS" x="652" y="60" text-anchor="middle">Drives</text>
+        <text class="s3aS" x="274" y="60" text-anchor="middle">Supply</text>
+        <text class="s3aS" x="274" y="92" text-anchor="middle">load</text>
+        <text class="s3aS" x="274" y="120" text-anchor="middle">clean</text>
+        <text class="s3aS" x="274" y="148" text-anchor="middle">access</text>
+        <text class="s3aS" x="274" y="176" text-anchor="middle">watch</text>
+        <text class="s3aS" x="706" y="60" text-anchor="middle">Supply</text>
+        <text class="s3aS" x="342" y="60" text-anchor="middle">Service</text>
+        <text class="s3aS" x="342" y="92" text-anchor="middle">load</text>
+        <text class="s3aS" x="342" y="120" text-anchor="middle">clean</text>
+        <text class="s3aS" x="342" y="148" text-anchor="middle">access</text>
+        <text class="s3aS" x="342" y="176" text-anchor="middle">watch</text>
+        <text class="s3aS" x="760" y="60" text-anchor="middle">Service</text>
+        <text class="s3aS" x="410" y="60" text-anchor="middle">Finance</text>
+        <text class="s3aS" x="410" y="92" text-anchor="middle">load</text>
+        <text class="s3aS" x="410" y="120" text-anchor="middle">clean</text>
+        <text class="s3aS" x="410" y="148" text-anchor="middle">access</text>
+        <text class="s3aS" x="410" y="176" text-anchor="middle">watch</text>
+        <text class="s3aS" x="814" y="60" text-anchor="middle">Finance</text>
+        <text class="s3aH" x="679" y="132" text-anchor="middle">load · clean · access · watch</text>
+        <text class="s3aS" x="679" y="152" text-anchor="middle">built once by four people</text>
+        <text class="s3aL" x="40" y="218">$900,000 a year of tools</text>
+        <text class="s3aL" x="520" y="218">$540,000 a year of tools</text>
+        <text class="s3aN" x="40" y="250">Red: work that another domain has already done. On this bench a working platform still leaves a tenth of it to each domain.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - five of the six columns are the same work again</figcaption>
+    </figure>
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>What is paid twice<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>On this bench, each request needs 4 days of such work when there is no platform, and a crossing costs another domain 3 days. A working platform takes away nine tenths of both. Those numbers are assumed.</p>
+        <p>At 12 requests a week that saves 2,328 working days a year, the work of 10.6 people. In money it is $1,005,480. The tools that nobody buys twice add $810,000.</p>
+        <p>Dehghani saw this coming in 2019. She wrote that repeated effort and skills in each domain is one of the main worries about the idea, and that a shared platform is the answer. <a href="https://martinfowler.com/articles/data-monolith-to-mesh.html">Dehghani, 2019&nbsp;↗</a> (most sections read).</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What belongs in it, and what does not<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Her rule is that the platform knows nothing about the business. It knows how to load, store, protect and watch data. It does not know what a pump is.</p>
+        <p>The moment the platform team writes the rule for a late order, it owns a piece of the business again. Then people wait for it. You have rebuilt the central team with a better name.</p>
+        <p>How a platform is built and priced is in <a href="https://phoebefu6.github.io/learn-data-architecture-with-phoebe/courses/04-batch-streaming-or-both.html">Data Architecture, session 4&nbsp;↗</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers break-even</span>
+      <h2>When does it pay?</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A platform costs $830,000 a year here: four people and the tools. It costs that for two domains and for twelve. So the question is how much repeated work there is to remove.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 314" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yearly result of a platform. With 6 domains it saves 985,480 dollars at 12 requests a week. With 2 domains it saves 445,480 at 12, breaks even at 6.7 and loses 224,840 at 4.">
+        <defs>
+          <filter id="s3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="59" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s3bH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s3bL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s3bS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s3bN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+          .s3bB { font: 800 11px Inter, sans-serif; fill: #2E6308; }
+        </style>
+        <g filter="url(#s3bSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M110 40 L110 256"/>
+          <path d="M110 206 L800 206" stroke-dasharray="6 5"/>
+          <path d="M110 245.2 L782 104.4" stroke="#76475B" stroke-width="4"/>
+          <path d="M110 207.4 L782 66.6" stroke="#2E6308" stroke-width="4"/>
+          <circle cx="297.6" cy="206" r="7" fill="#FFFFFF"/>
+          <circle cx="446" cy="137.016" r="6" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="446" cy="174.816" r="6" fill="#DEC4CF"/>
+        </g>
+        <text class="s3bH" x="40" y="26">WHAT A PLATFORM SAVES OR LOSES IN A YEAR</text>
+        <text class="s3bS" x="100" y="210" text-anchor="end">$0</text>
+        <text class="s3bS" x="100" y="140" text-anchor="end">$1m</text>
+        <text class="s3bS" x="100" y="70" text-anchor="end">$2m</text>
+        <text class="s3bL" x="222" y="274" text-anchor="middle">4 a week</text>
+        <text class="s3bL" x="446" y="274" text-anchor="middle">12 a week</text>
+        <text class="s3bL" x="782" y="274" text-anchor="middle">24 a week</text>
+        <text class="s3bB" x="722" y="56.6328" text-anchor="end">6 domains</text>
+        <text class="s3bL" x="772" y="138.433" text-anchor="end">2 domains</text>
+        <text class="s3bH" x="436" y="123.016" text-anchor="end">saves $985,480</text>
+        <text class="s3bH" x="458" y="192.816">saves $445,480</text>
+        <text class="s3bL" x="301.6" y="232">breaks even at 6.7 a week</text>
+        <text class="s3bN" x="40" y="304">With 4 requests a week, two domains lose $224,840 a year on it. Requests are for all domains together.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - more domains and more requests, not more ambition</figcaption>
+    </figure>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Two numbers decide it<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>With two domains, the platform breaks even at 6.7 requests a week. With three, at 5.1. With six it pays almost from the first request, because the tools alone nearly cover it.</p>
+        <p>Varnholt has six domains and 12 requests a week. The platform saves $985,480 a year. A group with two domains and 4 requests a week would lose $224,840 a year on the same platform.</p>
+        <p>The saved days are money only if somebody uses them. If the domains keep the same people and ask for nothing new, you have calmer people and the same payroll.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What this sum leaves out<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The platform takes time to build. In the first year you pay for it and get little back. We leave that out, so our answer is too friendly to the platform.</p>
+        <p>We also keep the team at four people for any number of domains. Twelve domains would surely ask for more. And we do not count what happens when the platform breaks and everybody stops at once.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers half a platform</span>
+      <h2>Half a platform costs the full price</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Boards like to start small. That works for domains. For a platform it is risky, because the people leave the domains on the first day, and the help arrives later.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="22 data people in three cases. No platform: all 22 in the domains, busiest team 132 percent, 2,990,000 dollars a year. Half built: 4 on the platform and 18 in the domains, 99 percent, 2,990,000. Working: 4 and 18, 73 percent, 2,630,000.">
+        <defs>
+          <filter id="s3cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="61" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s3cH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s3cL { font: 600 12px Inter, sans-serif; fill: #24141B; }
+          .s3cS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s3cN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+          .s3cV { font: 800 17px Inter, sans-serif; fill: #482836; }
+        </style>
+        <g filter="url(#s3cSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="156" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="173" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="190" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="207" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="224" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="241" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="258" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="275" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="292" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="309" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="326" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="343" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="360" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="377" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="394" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="411" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="428" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="445" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="462" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="479" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="496" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="513" cy="62" r="6.5" fill="#DEC4CF"/>
+          <circle cx="156" cy="120" r="6.5" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="173" cy="120" r="6.5" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="190" cy="120" r="6.5" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="207" cy="120" r="6.5" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="234" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="251" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="268" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="285" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="302" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="319" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="336" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="353" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="370" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="387" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="404" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="421" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="438" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="455" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="472" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="489" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="506" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="523" cy="120" r="6.5" fill="#DEC4CF"/>
+          <circle cx="156" cy="178" r="6.5" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="173" cy="178" r="6.5" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="190" cy="178" r="6.5" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="207" cy="178" r="6.5" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="234" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="251" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="268" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="285" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="302" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="319" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="336" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="353" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="370" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="387" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="404" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="421" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="438" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="455" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="472" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="489" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="506" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="523" cy="178" r="6.5" fill="#DEC4CF"/>
+          <circle cx="47" cy="226" r="6.5" fill="#B5EC8D" stroke="#2E6308"/>
+          <circle cx="197" cy="226" r="6.5" fill="#DEC4CF"/>
+        </g>
+        <text class="s3cH" x="40" y="28">WHERE THE 22 PEOPLE GO</text>
+        <text class="s3cH" x="560" y="28">BUSIEST TEAM</text>
+        <text class="s3cH" x="838" y="28" text-anchor="end">COST A YEAR</text>
+        <text class="s3cL" x="40" y="67">No platform</text>
+        <text class="s3cV" x="560" y="68">132%</text>
+        <text class="s3cL" x="838" y="67" text-anchor="end">$2,990,000</text>
+        <text class="s3cS" x="612" y="67">queue never ends</text>
+        <text class="s3cL" x="40" y="125">Half built</text>
+        <text class="s3cV" x="560" y="126">99%</text>
+        <text class="s3cL" x="838" y="125" text-anchor="end">$2,990,000</text>
+        <text class="s3cS" x="612" y="125">almost full</text>
+        <text class="s3cL" x="40" y="183">Working</text>
+        <text class="s3cV" x="560" y="184">73%</text>
+        <text class="s3cL" x="838" y="183" text-anchor="end">$2,630,000</text>
+        <text class="s3cS" x="612" y="183">keeps up</text>
+        <text class="s3cS" x="60" y="230">on the platform</text>
+        <text class="s3cS" x="210" y="230">in the domains</text>
+        <text class="s3cN" x="40" y="262">A half-built platform takes four people out of the domains, and gives back only half of the help.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the same four people, half or all of the help</figcaption>
+    </figure>
+    <details class="card">
+      <summary><span class="mode live">Live</span>The worst of both<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>With no platform, the busiest domain is 132% busy. With a half-built one it is 99% busy, which is too full to give a steady average. Both cost $2,990,000 a year. With a working platform the same 22 people are 73% busy at most, and the bill is $2,630,000.</p>
+        <p>The four people are gone from the domains in both cases. The difference is only how much they give back.</p>
+        <p>So begin with one domain and one complete path, from raw file to published data. A platform that does one thing from start to end helps more than one that does half of everything.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Is it a platform, or a queue with a new name?<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The book <em>Team Topologies</em> by Matthew Skelton and Manuel Pais sorts teams into four kinds. Most teams follow a flow of work. A platform team serves them, and its product should be usable without asking. <a href="https://martinfowler.com/bliki/TeamTopologies.html">Fowler on Team Topologies, 2023&nbsp;↗</a> (a summary; the book itself was not opened). For a data mesh, domains are the first kind. <a href="https://teamtopologies.com/key-concepts">Team Topologies, key concepts&nbsp;↗</a> (start of the page read) lists three ways for teams to work together, and "as a service" is the one to aim for.</p>
+        <p>A vendor that looked back at several years of data mesh writes that the platform often became the next bottleneck. <a href="https://www.starburst.io/blog/data-mesh-what-happened/">Starburst&nbsp;↗</a> (a vendor; read in part). The test is simple: how many steps still need a person from the platform team?</p>
+      </div>
+    </details>
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>PAYBACK, a German loyalty programme, treated its platform as a box of tools. Its head of data said teams were not equally ready. So they set four levels, from teams that need full support to teams that work alone. <a href="https://www.thoughtworks.com/en-us/insights/podcasts/pragmatism-in-practice/revolutionizing-data-how-payback-transformed-with-data-mesh">PAYBACK interview, Thoughtworks podcast&nbsp;↗</a> (most of the transcript read).</p>
+      <p>Plan for that at Varnholt. Drives has 700 employees and asks for less than one thing a week. It will need more help than service, which asks for three.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Find your break-even</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Use the widget for Varnholt, then the script for your own company. End with the test that needs no numbers at all.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five steps to publish a data product: ask for a place, get access, load the first data, describe it, publish it. In this example the first two need a person from the platform team.">
+        <defs>
+          <filter id="s3dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="67" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s3dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24141B" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3dH { font: 800 12px Inter, sans-serif; fill: #24141B; }
+          .s3dS { font: 400 11px Inter, sans-serif; fill: #694F5A; }
+          .s3dN { font: 400 12px Inter, sans-serif; fill: #694F5A; }
+          .s3dX { font: 800 12px Inter, sans-serif; fill: #991B1B; }
+        </style>
+        <g filter="url(#s3dSk)" fill="none" stroke="#24141B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="54" width="130" height="60" rx="7" transform="rotate(-0.3 105 84)" fill="#FEF2F2" stroke="#991B1B"/>
+          <path d="M176 84 L200 84" marker-end="url(#s3dAr)"/>
+          <path d="M105 120 L105 146" stroke="#991B1B" marker-end="url(#s3dAr)"/>
+          <rect x="206" y="54" width="130" height="60" rx="7" transform="rotate(0.3 271 84)" fill="#FEF2F2" stroke="#991B1B"/>
+          <path d="M342 84 L366 84" marker-end="url(#s3dAr)"/>
+          <path d="M271 120 L271 146" stroke="#991B1B" marker-end="url(#s3dAr)"/>
+          <rect x="372" y="54" width="130" height="60" rx="7" transform="rotate(-0.2 437 84)" fill="#DEC4CF"/>
+          <path d="M508 84 L532 84" marker-end="url(#s3dAr)"/>
+          <rect x="538" y="54" width="130" height="60" rx="7" transform="rotate(0.3 603 84)" fill="#DEC4CF"/>
+          <path d="M674 84 L698 84" marker-end="url(#s3dAr)"/>
+          <rect x="704" y="54" width="130" height="60" rx="7" transform="rotate(-0.3 769 84)" fill="#DEC4CF"/>
+          <path d="M44 186 C44 200 200 196 440 196 C680 196 836 200 836 186"/>
+        </g>
+        <text class="s3dH" x="40" y="30">FROM "WE WANT TO SHARE THIS" TO "OTHERS CAN USE IT"</text>
+        <text class="s3dH" x="105" y="81" text-anchor="middle">Ask for</text>
+        <text class="s3dH" x="105" y="98" text-anchor="middle">a place</text>
+        <text class="s3dX" x="105" y="166" text-anchor="middle">needs a person</text>
+        <text class="s3dH" x="271" y="81" text-anchor="middle">Get</text>
+        <text class="s3dH" x="271" y="98" text-anchor="middle">access</text>
+        <text class="s3dX" x="271" y="166" text-anchor="middle">needs a person</text>
+        <text class="s3dH" x="437" y="81" text-anchor="middle">Load the</text>
+        <text class="s3dH" x="437" y="98" text-anchor="middle">first data</text>
+        <text class="s3dS" x="437" y="138" text-anchor="middle">does it alone</text>
+        <text class="s3dH" x="603" y="81" text-anchor="middle">Describe</text>
+        <text class="s3dH" x="603" y="98" text-anchor="middle">it</text>
+        <text class="s3dS" x="603" y="138" text-anchor="middle">does it alone</text>
+        <text class="s3dH" x="769" y="81" text-anchor="middle">Publish</text>
+        <text class="s3dH" x="769" y="98" text-anchor="middle">it</text>
+        <text class="s3dS" x="769" y="138" text-anchor="middle">does it alone</text>
+        <text class="s3dH" x="440" y="220" text-anchor="middle">count the days, and count the red boxes</text>
+        <text class="s3dN" x="40" y="250">Dehghani's measure for a platform is this whole line: how long until a domain has a new data product.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a platform is done when no box is red</figcaption>
+    </figure>
+
+    <div id="dmo-platform"></div>
+    <div class="steps">
+      <div class="step">
+        <p><strong>Six domains, 12 requests.</strong> The platform saves $985,480 a year. Ask what you would do with 10.6 people's time before you put that number on a slide.</p>
+      </div>
+      <div class="step">
+        <p><strong>Make it worse.</strong> Press two domains and 4 requests a week. Now it loses $224,840. A small group with a large platform pays for a motorway to the next house.</p>
+      </div>
+      <div class="step">
+        <p><strong>Rebuild it in Python.</strong> The first lines hold every assumption. Change them to your own.</p>
+        <div class="prompt-box good"><span class="label">★ Save as even.py</span>PERSON, DAYS_A_YEAR = 95_000, 220        # assumed: one person a year, working days
+OWN_TOOLS, PLATFORM_TOOLS = 150_000, 450_000
+PLATFORM_TEAM, CROSSING = 4, 0.30        # people, share of requests that cross a border
+SAVED = 0.9 * (4 + CROSSING * 3)         # days saved for each request
+
+def net(domains, per_week):
+    time = SAVED * per_week * 44 * PERSON / DAYS_A_YEAR
+    tools = 0.9 * domains * OWN_TOOLS
+    return time + tools - (PLATFORM_TEAM * PERSON + PLATFORM_TOOLS)
+
+for domains in (2, 3, 6):
+    line = "  ".join(f"{net(domains, w):&gt;10,.0f}" for w in (4, 12, 24))
+    print(f"{domains} domains  {line}")</div>
+        <div class="prompt-box"><span class="label">What it prints: net result at 4, 12 and 24 requests a week</span>2 domains    -224,840     445,480   1,450,960
+3 domains     -89,840     580,480   1,585,960
+6 domains     315,160     985,480   1,990,960</div>
+      </div>
+      <div class="step">
+        <p><strong>Change one number.</strong> Set the platform team to 8 people. With six domains and 12 requests, what is left of the saving? You should see $605,480.</p>
+      </div>
+      <div class="step">
+        <p><strong>Time the path.</strong> Take the last data set that a team in your company shared with another team. Write down each step, its days, and whether it needed a person from the central team.</p>
+      </div>
+      <div class="step">
+        <p><strong>Pick one red box.</strong> Choose the step that costs the most days and needs a person. That is the first thing your platform should do. Nothing else comes before it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 4</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>List the tools</strong> that different units use to load data. Mark the ones that do the same job.</li>
+      <li><strong>Time one path</strong> from "we want to share this" to "others can use it".</li>
+      <li><strong>Ask your platform team</strong> what a domain can do today without writing to them.</li>
+      <li><strong>Run even.py</strong> with your own wage and tool costs. Keep the result for session 5.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 3 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">1 · Two domains, 4 requests a week in total. What does the platform do on this bench?</p>
+      <button class="qopt" type="button">A · It saves $985,480 a year</button>
+      <button class="qopt" type="button">B · It breaks even</button>
+      <button class="qopt" type="button">C · It saves a little</button>
+      <button class="qopt" type="button">D · It loses $224,840 a year</button>
+      <p class="qwhy">It costs $830,000 whatever happens. Two domains with few requests do not repeat enough work to cover it.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Why is a half-built platform so expensive at Varnholt?</p>
+      <button class="qopt" type="button">A · Four people have left the domains, and only half of the help has arrived</button>
+      <button class="qopt" type="button">B · Half a platform costs twice as much</button>
+      <button class="qopt" type="button">C · The tools do not work</button>
+      <button class="qopt" type="button">D · The domains refuse to use it</button>
+      <p class="qwhy">The bill is $2,990,000, the same as with no platform, and the busiest team is still 99% busy.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">3 · Which job does not belong in the platform team?</p>
+      <button class="qopt" type="button">A · Giving access rights</button>
+      <button class="qopt" type="button">B · Watching whether data arrived</button>
+      <button class="qopt" type="button">C · Deciding when an order counts as late</button>
+      <button class="qopt" type="button">D · Storing data</button>
+      <p class="qwhy">That is a business rule. If the platform team owns it, domains wait for the platform team, and the old queue is back.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Repeated work as a main worry; a platform that knows nothing of the business; time to a new data product as the measure</span><span class="note"><a href="https://martinfowler.com/articles/data-monolith-to-mesh.html">Dehghani, 2019&nbsp;↗</a> (most sections read)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Four kinds of team</span><span class="note"><a href="https://martinfowler.com/bliki/TeamTopologies.html">Fowler on Team Topologies, 2023&nbsp;↗</a> (a summary; the book itself was not opened), and <a href="https://teamtopologies.com/key-concepts">Team Topologies, key concepts&nbsp;↗</a> (start of the page read)</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The book Team Topologies, Skelton and Pais</span><span class="note">Reported. We read a summary and the first part of the authors' page, not the book</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Four levels of readiness</span><span class="note"><a href="https://www.thoughtworks.com/en-us/insights/podcasts/pragmatism-in-practice/revolutionizing-data-how-payback-transformed-with-data-mesh">PAYBACK interview, Thoughtworks podcast&nbsp;↗</a> (most of the transcript read)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The platform as the next bottleneck</span><span class="note"><a href="https://www.starburst.io/blog/data-mesh-what-happened/">Starburst&nbsp;↗</a> (a vendor; read in part)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Savings, break-even and load</span><span class="note">Computed in your browser and checked against a separate Python version</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Days saved, wages, tool prices, size of the platform team</span><span class="note">Assumed</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Paid six times</b><span>Load, clean, access, watch.</span></div>
+      <div class="cheat-item"><b>Fixed price</b><span>$830,000 a year, for 2 domains or 12.</span></div>
+      <div class="cheat-item"><b>Break-even</b><span>2 domains: 6.7 a week. 3 domains: 5.1.</span></div>
+      <div class="cheat-item"><b>Half built</b><span>99% busy, and the full bill.</span></div>
+      <div class="cheat-item"><b>Keep business rules out</b><span>Or people wait for the platform team.</span></div>
+      <div class="cheat-item"><b>The test</b><span>How many steps need a person?</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The platform carries the pipelines. It can also carry the rules, so that nobody has to remember them. Session 4 puts eight rules into it, and then puts the whole mesh on a bench against the central team.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 3 of 6 · learn-data-mesh-operating-model-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="02-domains-where-to-cut.html">← Prev: Domains: where to cut</a> &nbsp;·&nbsp; <a href="04-rules-checked-by-machine.html">Next: Rules set together, checked by machine →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/dmo-live.js?v=1"></script>
+<script src="../assets/dmo-widgets.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
